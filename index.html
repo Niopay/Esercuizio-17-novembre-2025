@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calcoli figure geometriche</title>
+  <style>
+    * {
+      font-family: sans-serif;
+    }
+
+    p {
+      font-weight: bold;
+    }
+
+    button {
+      margin: 5px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    h2 {
+      margin-top: 25px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Calcolo dell'area, del perimetro e della variabile input dell'utente</h1>
+  <hr>
+
+  <p>Scegli la figura geometrica da calcolare:</p>
+
+  <button onclick="calcolaCerchio()">Cerchio</button>
+  <button onclick="calcolaTriangolo()">Triangolo equilatero</button>
+  <button onclick="calcolaRettangolo()">Rettangolo</button>
+  <button onclick="calcolaPentagono()">Pentagono equilatero</button>
+
+  <!-- RISULTATI CERCHIO -->
+  <h2>Cerchio</h2>
+  <p id="cerchioPerimetro"></p>
+  <p id="cerchioArea"></p>
+  <p id="cerchioTipo"></p>
+
+  <!-- RISULTATI TRIANGOLO -->
+  <h2>Triangolo equilatero</h2>
+  <p id="triangoloPerimetro"></p>
+  <p id="triangoloArea"></p>
+  <p id="triangoloTipo"></p>
+
+  <!-- RISULTATI RETTANGOLO -->
+  <h2>Rettangolo</h2>
+  <p id="rettangoloPerimetro"></p>
+  <p id="rettangoloArea"></p>
+  <p id="rettangoloTipo"></p>
+
+  <!-- RISULTATI PENTAGONO -->
+  <h2>Pentagono equilatero</h2>
+  <p id="pentagonoPerimetro"></p>
+  <p id="pentagonoArea"></p>
+  <p id="pentagonoTipo"></p>
+
+  <script>
+    //* CERCHIO *//
+    function calcolaCerchio() {
+      var raggio;
+      // l'utente inserira il valore del raggio del cerchio
+      raggio = Number(prompt("Scrivi il valore in cm del raggio del cerchio", ""));
+
+      // variabile calcolante il perimetro (circonferenza)
+      var perimetro = 2 * Math.PI * raggio;
+
+      // variabile che calcola l'area del cerchio
+      var area = Math.PI * Math.pow(raggio, 2);
+
+      document.getElementById("cerchioPerimetro").innerHTML =
+        "Il perimetro (circonferenza) del cerchio è: " + perimetro.toFixed(2) + " cm";
+
+      document.getElementById("cerchioArea").innerHTML =
+        "L'area del cerchio è: " + area.toFixed(2) + " cm²";
+
+      document.getElementById("cerchioTipo").innerHTML =
+        "Tipologia variabili → raggio: " + typeof (raggio) +
+        " | perimetro: " + typeof (perimetro);
+    }
+
+    //* TRIANGOLO EQUILATERO *//
+    function calcolaTriangolo() {
+      var lato;
+      // l'utente inserira il valore del lato del triangolo equilatero
+      lato = Number(prompt("Scrivi il valore in cm del lato del triangolo equilatero", ""));
+
+      // perimetro
+      var perimetro = lato * 3;
+
+      // area = (lato² * √3) / 4 usando la libreria Math
+      var area = (Math.pow(lato, 2) * Math.sqrt(3)) / 4;
+
+      document.getElementById("triangoloPerimetro").innerHTML =
+        "Il perimetro del triangolo equilatero è: " + perimetro.toFixed(2) + " cm";
+
+      document.getElementById("triangoloArea").innerHTML =
+        "L'area del triangolo equilatero è: " + area.toFixed(2) + " cm²";
+
+      document.getElementById("triangoloTipo").innerHTML =
+        "Tipologia variabili → lato: " + typeof (lato) +
+        " | area: " + typeof (area);
+    }
+
+    //* RETTANGOLO *//
+    function calcolaRettangolo() {
+      var base;
+      var altezza;
+
+      // l'utente inserira base e altezza del rettangolo
+      base = Number(prompt("Scrivi il valore in cm della base del rettangolo", ""));
+      altezza = Number(prompt("Scrivi il valore in cm dell'altezza del rettangolo", ""));
+
+      // perimetro del rettangolo
+      var perimetro = 2 * (base + altezza);
+
+      // area del rettangolo
+      var area = base * altezza;
+
+      document.getElementById("rettangoloPerimetro").innerHTML =
+        "Il perimetro del rettangolo è: " + perimetro.toFixed(2) + " cm";
+
+      document.getElementById("rettangoloArea").innerHTML =
+        "L'area del rettangolo è: " + area.toFixed(2) + " cm²";
+
+      document.getElementById("rettangoloTipo").innerHTML =
+        "Tipologia variabili → base: " + typeof (base) +
+        " | altezza: " + typeof (altezza) +
+        " | perimetro: " + typeof (perimetro);
+    }
+
+    //* PENTAGONO EQUILATERO *//
+    function calcolaPentagono() {
+      var lato;
+      // l'utente inserira il valore del lato del pentagono equilatero
+      lato = Number(prompt("Scrivi il valore in cm del lato del pentagono equilatero", ""));
+
+      // perimetro del pentagono
+      var perimetro = 5 * lato;
+
+      // apotema con la libreria Math: lato / (2 * tan(π/5))
+      var apotema = lato / (2 * Math.tan(Math.PI / 5));
+
+      // area del pentagono equilatero
+      var area = (perimetro * apotema) / 2;
+
+      document.getElementById("pentagonoPerimetro").innerHTML =
+        "Il perimetro del pentagono equilatero è: " + perimetro.toFixed(2) + " cm";
+
+      document.getElementById("pentagonoArea").innerHTML =
+        "L'area del pentagono equilatero è: " + area.toFixed(2) + " cm²";
+
+      document.getElementById("pentagonoTipo").innerHTML =
+        "Tipologia variabili → lato: " + typeof (lato) +
+        " | apotema: " + typeof (apotema) +
+        " | area: " + typeof (area);
+    }
+  </script>
+
+</body>
+
+</html>
